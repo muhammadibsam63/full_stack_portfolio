@@ -43,7 +43,7 @@ export default async function ResumePage() {
 
         <p className="muted mt-4 text-sm print:hidden">
           {resume
-            ? `Active version: ${resume.label} · ${(resume.file_size / 1024).toFixed(0)} KB · PDF, A4, selectable text.`
+            ? `Active version: ${resume.label} v${resume.version} · ${(resume.size / 1024).toFixed(0)} KB · PDF, A4, selectable text.`
             : 'The PDF is generated from the current content studio data on first request.'}
         </p>
 

@@ -183,11 +183,12 @@ export function renderResumePdf(source: ResumeSource): Promise<Buffer> {
 export type ResumeRecord = {
   id: number;
   label: string;
+  version: string;
   file_name: string;
-  stored_name: string;
   file_path: string;
-  file_size: number;
-  mime_type: string;
+  size: number;
+  origin: string;
+  notes: string;
   is_active: number;
   created_at: string;
 };
@@ -222,17 +223,21 @@ export async function ensureActiveResume(): Promise<ResumeRecord> {
   await fs.writeFile(fullPath, buffer);
 
   run('UPDATE resumes SET is_active = 0');
-  const existing = get<{ id: number }>('SELECT id FROM resumes WHERE label = ?', ['Generated CV']);
+  const existing = get<{ id: number }>('SELECT id FROM resumes WHERE origin = ? ORDER BY id ASC LIMIT 1', [
+    'generated',
+  ]);
   if (existing) {
     run(
-      'UPDATE resumes SET file_name = ?, stored_name = ?, file_path = ?, file_size = ?, mime_type = ?, is_active = 1, created_at = datetime(\'now\') WHERE id = ?',
-      ['Muhammad-Ibsam-CV.pdf', storedName, fullPath, buffer.byteLength, 'application/pdf', existing.id],
+      `UPDATE resumes
+          SET file_name = ?, file_path = ?, size = ?, is_active = 1, created_at = datetime('now')
+        WHERE id = ?`,
+      ['Muhammad-Ibsam-CV.pdf', fullPath, buffer.byteLength, existing.id],
     );
   } else {
     run(
-      `INSERT INTO resumes (label, file_name, stored_name, file_path, file_size, mime_type, is_active)
-       VALUES (?, ?, ?, ?, ?, ?, 1)`,
-      ['Generated CV', 'Muhammad-Ibsam-CV.pdf', storedName, fullPath, buffer.byteLength, 'application/pdf'],
+      `INSERT INTO resumes (label, version, file_name, file_path, size, origin, notes, is_active)
+       VALUES (?, ?, ?, ?, ?, 'generated', ?, 1)`,
+      ['Generated CV', '1.0', 'Muhammad-Ibsam-CV.pdf', fullPath, buffer.byteLength, 'Rendered from live content studio data.'],
     );
   }
   return activeResume() as ResumeRecord;
