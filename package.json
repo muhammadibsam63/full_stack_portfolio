@@ -1,0 +1,17 @@
+{
+  "name": "ibsam-tech-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IBSAM® TECH — premium personal developer platform for Muhammad Ibsam",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-concurrency=1 tests/",
+    "screenshots": "node scripts/capture-screenshots.mjs"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}
