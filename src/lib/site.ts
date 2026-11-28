@@ -50,6 +50,8 @@ export type SiteContent = {
     paragraphs: string[];
     philosophy: string;
     journey: string;
+    approach: string[];
+    learning: string[];
   };
   contact: {
     heading: string;
@@ -110,6 +112,18 @@ export const DEFAULT_CONTENT: SiteContent = {
       'Craft over volume. Clarity over cleverness. Ship something that works, then make it beautiful.',
     journey:
       'Formal training at SMIT, hackathon collaboration, and continuous self-directed building — each project a deliberate step rather than an accident.',
+    approach: [
+      'Structure first: model the data and the routes before styling a single screen.',
+      'Accessibility and performance are part of the design, not a later pass.',
+      'Every interaction ships working — no dead buttons, no placeholder screens.',
+      'Motion is used to clarify hierarchy, never to hide content.',
+    ],
+    learning: [
+      'React and Next.js application architecture and server-side rendering.',
+      'Node.js service design and relational data modelling.',
+      'Blockchain and Web3 development: on-chain data and wallet integration.',
+      'Real-time 3D in the browser with Three.js and custom shaders.',
+    ],
   },
   contact: {
     heading: "Let's build something worth remembering.",

@@ -62,7 +62,7 @@ export default async function AdminDashboard() {
             ))}
           </div>
           <p className="mt-4 text-xs text-[var(--text-secondary)]">
-            Public identity: {content.hero?.name ?? 'Muhammad Ibsam'} · {count('skills')} skills · {count('services')} services ·{' '}
+            Public identity: {content.hero?.headline ?? 'Muhammad Ibsam'} · {count('skills')} skills · {count('services')} services ·{' '}
             {count('lab')} lab experiments
           </p>
         </section>
