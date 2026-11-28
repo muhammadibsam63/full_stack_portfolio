@@ -65,6 +65,10 @@ export type SiteContent = {
     tagline: string;
     note: string;
   };
+  resume: {
+    summary: string;
+    ongoing: string[];
+  };
 };
 
 export const DEFAULT_CONTENT: SiteContent = {
@@ -130,6 +134,16 @@ export const DEFAULT_CONTENT: SiteContent = {
   footer: {
     tagline: 'Engineered with precision. Designed to be remembered.',
     note: 'Built and maintained by Muhammad Ibsam.',
+  },
+  resume: {
+    summary:
+      'Full-stack web developer and blockchain/Web3 developer based in Karachi, Pakistan. I build production web applications end to end — React and Next.js interfaces on the front, Node.js services and SQL databases behind them — with a growing focus on Web3 tooling and interactive 3D experiences in the browser. Trained at Saylani Mass IT Training (SMIT) and experienced in hackathon collaboration, I work toward clear structure, accessible interfaces and code that another developer can pick up.',
+    ongoing: [
+      'Deepening React and Next.js application architecture through ongoing self-directed builds.',
+      'Studying Node.js service design, relational data modelling and API integration.',
+      'Exploring blockchain and Web3 development, including on-chain data and wallet integration.',
+      'Building WebGL and Three.js experiments to understand the browser as a rendering medium.',
+    ],
   },
 };
 
