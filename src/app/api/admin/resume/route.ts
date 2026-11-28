@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import { ApiError, assertSameOrigin, handleRoute, jsonOk } from '@/lib/api';
 import { requireAdmin } from '@/lib/auth';
 import { all, get, run } from '@/lib/db';
-import { ensureActiveResume, renderResumePdf } from '@/lib/pdf';
+import { ensureActiveResume, regenerateResume } from '@/lib/pdf';
 import { logActivity } from '@/lib/settings';
 import { ALLOWED_DOCUMENT_TYPES, MAX_UPLOAD_BYTES, saveFile } from '@/lib/storage';
 
@@ -27,7 +27,7 @@ export async function POST(request: Request) {
     if (contentType.includes('application/json')) {
       const body = (await request.json().catch(() => ({}))) as { action?: string; label?: string };
       if (body.action !== 'generate') throw new ApiError('Unknown action.', 400);
-      const record = await renderResumePdf();
+      const record = await regenerateResume();
       logActivity(user.email, 'generate', 'resumes', record.id, record.label);
       return jsonOk({ resume: record }, { status: 201 });
     }
