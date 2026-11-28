@@ -3,7 +3,7 @@ import path from 'node:path';
 import PDFDocument from 'pdfkit';
 import { all, get, run } from './db';
 import { getMilestones, getProjects, getSkills } from './content';
-import { getSettings } from './settings';
+import { getContent } from './settings';
 import { ensureStorage } from './storage';
 import { OWNER } from './site';
 
@@ -27,7 +27,7 @@ const MUTED = '#4a4a4a';
 const GOLD = '#8a6a2f';
 
 export function collectResumeSource(): ResumeSource {
-  const settings = getSettings();
+  const settings = getContent();
   const skills = getSkills();
   const grouped = new Map<string, string[]>();
   for (const skill of skills) {
@@ -216,6 +216,11 @@ export async function ensureActiveResume(): Promise<ResumeRecord> {
     }
   }
 
+  return regenerateResume();
+}
+
+/** Always re-renders the CV PDF from live content and marks it active. */
+export async function regenerateResume(): Promise<ResumeRecord> {
   const dir = await ensureStorage('resumes');
   const storedName = `ibsam-cv-${Date.now().toString(36)}.pdf`;
   const fullPath = path.join(dir, storedName);
