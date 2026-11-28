@@ -34,7 +34,7 @@ const defs = `
     </pattern>
   </defs>`;
 
-function frame(inner: string, label: string) {
+function frame(inner, label) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${label}">
   ${defs}
   <rect width="${W}" height="${H}" fill="url(#obsidian)"/>
@@ -45,7 +45,7 @@ function frame(inner: string, label: string) {
 </svg>`;
 }
 
-const hexagon = (cx: number, cy: number, r: number, extra = '') => {
+const hexagon = (cx, cy, r, extra = '') => {
   const pts = Array.from({ length: 6 }, (_, i) => {
     const angle = (Math.PI / 3) * i - Math.PI / 2;
     return `${(cx + r * Math.cos(angle)).toFixed(1)},${(cy + r * Math.sin(angle)).toFixed(1)}`;
@@ -53,7 +53,7 @@ const hexagon = (cx: number, cy: number, r: number, extra = '') => {
   return `<polygon points="${pts}" ${extra}/>`;
 };
 
-const pieces: Record<string, string> = {
+const pieces = {
   home: `
     <circle cx="800" cy="500" r="330" fill="none" stroke="#d6ad55" stroke-opacity="0.25" stroke-width="1.5"/>
     <circle cx="800" cy="500" r="250" fill="none" stroke="#f4d58a" stroke-opacity="0.16" stroke-width="1"/>
@@ -123,7 +123,6 @@ for (const [name, inner] of Object.entries(pieces)) {
   count += 1;
 }
 
-// Social preview card (1200x630) — rasterised to PNG for platforms that reject SVG.
 const og = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
   ${defs}
   <rect width="1200" height="630" fill="#070707"/>
