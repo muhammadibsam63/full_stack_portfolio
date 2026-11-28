@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import { ApiError, assertSameOrigin, handleRoute, jsonOk } from '@/lib/api';
 import { requireAdmin } from '@/lib/auth';
 import { all, get, run } from '@/lib/db';
-import { ensureActiveResume, regenerateResume } from '@/lib/pdf';
+import { regenerateResume } from '@/lib/pdf';
 import { logActivity } from '@/lib/settings';
 import { ALLOWED_DOCUMENT_TYPES, MAX_UPLOAD_BYTES, saveFile } from '@/lib/storage';
 
@@ -112,4 +112,4 @@ async function readJsonSafe(request: Request) {
   }
 }
 
-export { ensureActiveResume };
+export { };
